@@ -1,0 +1,879 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>دوکانی پۆلیش و حەمام</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+/* Concept: a calm petrol-teal shop with a brass "shine" glint; two-column product grid built for one thumb on a phone, cart as a bottom sheet that ends in a WhatsApp order. */
+:root{
+  --bg:#F2F6F7; --surface:#FFFFFF; --surface-2:#E7F0F2; --fg:#10252A; --muted:#566D73; --line:#D5E1E4;
+  --accent:#0D6770; --accent-fg:#FFFFFF; --brass:#9A6B22; --brass-soft:#F4EAD6; --danger:#B3261E;
+  --hero-a:#0A5159; --hero-b:#11808A; --hero-fg:#F2FBFC; --glint:#F1D48F; --glint-fg:#14282C;
+  --shadow:0 10px 30px rgba(10,50,58,.14); --scrim:rgba(5,20,24,.55);
+  --font-display:"Noto Kufi Arabic","Vazirmatn",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --font-body:"Vazirmatn","Noto Kufi Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B181B; --surface:#12262A; --surface-2:#1A343A; --fg:#E6F2F3; --muted:#92ABB0; --line:#244047;
+    --accent:#4DC0CA; --accent-fg:#06262A; --brass:#DDB05A; --brass-soft:#2B2616; --danger:#FF8A80;
+    --hero-a:#0E3A41; --hero-b:#0B2A2F; --shadow:0 10px 30px rgba(0,0,0,.45); --scrim:rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B181B; --surface:#12262A; --surface-2:#1A343A; --fg:#E6F2F3; --muted:#92ABB0; --line:#244047;
+  --accent:#4DC0CA; --accent-fg:#06262A; --brass:#DDB05A; --brass-soft:#2B2616; --danger:#FF8A80;
+  --hero-a:#0E3A41; --hero-b:#0B2A2F; --shadow:0 10px 30px rgba(0,0,0,.45); --scrim:rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.7;direction:rtl;padding-bottom:104px;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:980px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{display:block}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--glint);display:grid;place-items:center}
+.mark svg{width:24px;height:24px}
+.brand b{display:block;font-family:var(--font-display);font-size:16px;line-height:1.35}
+.brand small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.cartbtn{position:relative;flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center}
+.cartbtn svg{width:22px;height:22px}
+.badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--brass);color:var(--surface);font-size:11.5px;font-weight:700;display:grid;place-items:center;line-height:1}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-fg)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.17) 50%,transparent 62%);transform:translateX(-120%);animation:glint 2.6s .5s ease-out 1 forwards}
+@keyframes glint{to{transform:translateX(120%)}}
+.hero .wrap{position:relative;z-index:1;padding-block:28px 26px;display:grid;gap:14px}
+.eyebrow{font-size:12.5px;color:var(--glint);font-weight:500}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1.4;text-wrap:balance}
+.hero h1 span{color:var(--glint)}
+.hero p{font-size:14.5px;line-height:1.85;max-width:36ch;opacity:.92}
+.cta{justify-self:start;height:46px;padding-inline:22px;border:0;border-radius:14px;background:var(--glint);color:var(--glint-fg);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px}
+.cta svg{width:18px;height:18px}
+.perks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;opacity:.9;padding-top:2px}
+.perks li{display:flex;align-items:center;gap:6px}
+.perks svg{width:14px;height:14px;color:var(--glint)}
+
+/* tools */
+.tools{display:grid;gap:12px;padding-block:20px 4px;scroll-margin-top:72px}
+.search{position:relative}
+.search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding-inline:44px 14px;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding-inline:16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+
+/* catalog */
+.group{padding-top:20px}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ghead h2{font-family:var(--font-display);font-size:20px;line-height:1.4}
+.ghead p{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pic{aspect-ratio:5/4;max-width:100%;display:grid;place-items:center}
+.pic svg{width:44%;height:auto}
+.pic.polish,.thumb.polish{background:var(--brass-soft);color:var(--brass)}
+.pic.bath,.thumb.bath{background:var(--surface-2);color:var(--accent)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:11px 12px 12px}
+.info h3{font-family:var(--font-display);font-size:14px;line-height:1.55;font-weight:700}
+.desc{font-size:12.5px;line-height:1.65;color:var(--muted)}
+.price{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.price small{font-weight:400;font-size:12px;color:var(--muted);margin-inline-start:3px}
+.ctl{padding-top:8px}
+.add{width:100%;height:42px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.add svg{width:16px;height:16px}
+.step{display:flex;align-items:center;justify-content:space-between;height:42px;border:1.5px solid var(--accent);border-radius:12px;overflow:hidden}
+.step button{width:46px;height:100%;border:0;background:transparent;color:var(--accent);font-size:22px;line-height:1}
+.step output{font-weight:700;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-family:var(--font-display);font-size:16px;margin-bottom:4px}
+
+/* footer */
+.foot{margin-top:36px;border-top:1px solid var(--line);background:var(--surface)}
+.foot .wrap{padding-block:22px;display:grid;gap:10px;font-size:13.5px;color:var(--muted)}
+.foot b{font-family:var(--font-display);color:var(--fg);font-size:15px}
+.foot .row2{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.foot .num{direction:ltr;unicode-bidi:isolate;color:var(--fg);font-weight:700;user-select:all}
+.mini{height:34px;padding-inline:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px}
+
+/* cart bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:25;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 65%,transparent)}
+.bar button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;margin-inline:auto;height:56px;padding-inline:18px;border:0;border-radius:16px;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+.bar .l{display:flex;align-items:center;gap:10px}
+.bar svg{width:22px;height:22px}
+.bar .tot{font-variant-numeric:tabular-nums}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:var(--scrim)}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;max-width:560px;margin-inline:auto;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:var(--shadow);animation:up .26s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.sh-head h2{font-family:var(--font-display);font-size:18px}
+.xbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center}
+.xbtn svg{width:18px;height:18px}
+.sh-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
+.thumb{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.thumb svg{width:26px;height:26px}
+.imeta{min-width:0}
+.imeta b{display:block;font-size:14px;line-height:1.5;font-family:var(--font-display)}
+.imeta span{font-size:12.5px;color:var(--muted)}
+.ictl{display:grid;justify-items:end;gap:4px}
+.ictl .step{height:36px;width:112px}
+.ictl .step button{width:36px;font-size:19px}
+.ictl strong{font-size:13px;font-variant-numeric:tabular-nums}
+.form{display:grid;gap:12px;padding-top:18px}
+.form h3{font-family:var(--font-display);font-size:15px}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;font-weight:500}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:15px;min-height:46px}
+.field textarea{min-height:76px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:13.5px;font-weight:500}
+.after{font-size:13.5px;background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.sh-foot{display:grid;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--surface)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sum span{color:var(--muted);font-size:13.5px}
+.sum strong{font-family:var(--font-display);font-size:18px;font-variant-numeric:tabular-nums}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:15px;text-decoration:none}
+.send svg{width:22px;height:22px}
+.linkbtn{justify-self:center;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 8px}
+.emptycart{text-align:center;padding:36px 8px 28px;display:grid;gap:10px;justify-items:center;color:var(--muted)}
+.emptycart b{color:var(--fg);font-family:var(--font-display);font-size:16px}
+.emptycart .add{width:auto;padding-inline:22px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero::after{animation:none;display:none}
+  .sheet{animation:none}
+}
+
+/* admin + extras */
+[hidden]{display:none!important}
+.acts{display:flex;align-items:center;gap:8px;flex:none}
+.cartbtn svg{pointer-events:none}
+.pic{position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.sold .pic{opacity:.5}
+.card.sold .add{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+.tag{position:absolute;top:8px;inset-inline-start:8px;background:var(--fg);color:var(--bg);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;line-height:1.6}
+.thumb{overflow:hidden;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.loading{padding:56px 16px;text-align:center;color:var(--muted)}
+.admin{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.ad-top h2{font-family:var(--font-display);font-size:17px}
+.ad-tabs{display:flex;gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px))}
+.ad-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));max-width:720px;width:100%;margin-inline:auto}
+.ad-foot{display:grid;gap:8px;background:var(--surface);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ad-foot .send{border:0;width:100%;max-width:720px;margin-inline:auto;cursor:pointer}
+.ad-foot .send:disabled{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+.ad-msg{text-align:center;font-size:13.5px;color:var(--muted);min-height:1.7em}
+.ad-msg.warn{color:var(--brass);font-weight:700}
+.ad-msg.bad{color:var(--danger);font-weight:700}
+.ad-msg.ok{color:var(--accent);font-weight:700}
+.ad-list{display:grid;gap:10px;margin-top:12px}
+.ad-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.ad-row .meta{min-width:0}
+.ad-row .meta b{display:block;font-family:var(--font-display);font-size:14px;line-height:1.5}
+.ad-row .meta span{font-size:12.5px;color:var(--muted)}
+.ad-row .btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.sbtn{height:38px;padding-inline:14px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:13.5px;font-weight:500}
+.sbtn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+.sbtn.dng{color:var(--danger);border-color:var(--danger);background:transparent}
+.ad-add{width:100%;height:50px;border:1.5px dashed var(--accent);border-radius:14px;background:transparent;color:var(--accent);font-weight:700;font-size:15px}
+.ad-form{display:grid;gap:14px}
+.ad-form h3{font-family:var(--font-display);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:15px;min-height:46px}
+.icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.icons button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;padding:8px}
+.icons button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--surface-2)}
+.icons svg{width:100%;height:100%}
+.photo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.photo .pv{width:72px;height:72px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:12px;position:relative}
+.photo .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.check{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;display:grid;justify-items:center;pointer-events:none}
+.toast span{background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path d="M50 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+      </div>
+      <div><b id="shopName">دوکانی پۆلیش و حەمام</b><small>مەوادی پۆلیش و کەلوپەلی حەمام</small></div>
+    </div>
+    <div class="acts"><button class="cartbtn" id="adminBtn" type="button" aria-label="ئەدمین" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="کردنەوەی سەبەتە">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="badge" id="badge" hidden>٠</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">پۆلیش · سەرچاوە · دووش · ئاوێنە</p>
+      <h1>سەیارەکەت <span>بدرەوشێنەوە</span></h1>
+      <p>مەوادی پۆلیش و کەلوپەلی حەمام لە یەک شوێندا. کاڵاکان هەڵبژێرە و داواکارییەکەت بە واتسئاپ بنێرە.</p>
+      <button class="cta" id="ctaBtn" type="button">
+        کاڵاکان ببینە
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </button>
+      <ul class="perks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>گەیاندن بۆ ماڵەوە</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>داواکاری خێرا بە واتسئاپ</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>جۆری زۆر</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tools" id="tools">
+      <div class="search">
+        <label class="sr" for="q">گەڕان</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="بگەڕێ، وەک سەرچاوە یان پۆلیش" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="بەشەکان"></div>
+    </div>
+
+    <div class="loading" id="loading">چاوەڕێبە…</div>
+    <div id="catalog" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden><b>هیچ کاڵایەک نەدۆزرایەوە</b>وشەیەکی تر تاقی بکەرەوە.</div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <b id="footName">دوکانی پۆلیش و حەمام</b>
+    <p>داواکاری لە ڕێگەی واتسئاپەوە وەردەگیرێت و دوکان پەیوەندیت پێوە دەکات بۆ پشتڕاستکردنەوە.</p>
+    <p id="hoursLine" hidden></p>
+    <div class="row2" id="phoneLine" hidden>
+      <span>ژمارەی مۆبایل:</span><span class="num" id="phoneNum"></span>
+      <button class="mini" id="copyPhone" type="button">لەبەرگرتنەوە</button>
+    </div>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <button type="button" id="barBtn">
+    <span class="l">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span id="barLabel" aria-live="polite">بینینی سەبەتە</span>
+    </span>
+    <span class="tot" id="barTotal"></span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sh-head">
+    <h2 id="sheetTitle">سەبەتەی کڕین</h2>
+    <button class="xbtn" id="closeBtn" type="button" aria-label="داخستن">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sh-body" id="shBody">
+    <div class="emptycart" id="emptyCart" hidden>
+      <b>سەبەتەکەت بەتاڵە</b>
+      <span>کاڵا زیاد بکە و لێرە دەردەکەون.</span>
+      <button class="add" id="backBtn" type="button">گەڕانەوە بۆ کاڵاکان</button>
+    </div>
+    <div id="filled">
+      <ul class="items" id="items"></ul>
+      <form class="form" id="form" novalidate>
+        <h3>زانیاری گەیاندن</h3>
+        <div class="field"><label for="f-name">ناوی تەواو</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="f-phone">ژمارەی مۆبایل</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label for="f-addr">ناونیشان</label><textarea id="f-addr" name="addr" placeholder="شار، گەڕەک، شەقام، نزیکترین شوێن" autocomplete="street-address"></textarea></div>
+        <div class="field"><label for="f-note">تێبینی (دڵخوازە)</label><input id="f-note" name="note" type="text"></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <p class="after" id="after" hidden></p>
+      </form>
+    </div>
+  </div>
+  <div class="sh-foot" id="shFoot">
+    <div class="sum"><span>کۆی گشتی</span><strong id="sumTotal"></strong></div>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H26L14 54V42a6 6 0 0 1-6-6z"/><path d="M20 22h24M20 30h14"/></svg>
+      ناردنی داواکاری بە واتسئاپ
+    </a>
+    <button class="linkbtn" id="clearBtn" type="button">بەتاڵکردنی سەبەتە</button>
+  </div>
+</div>
+
+
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="adTitle" hidden>
+  <div class="ad-top">
+    <h2 id="adTitle">بەڕێوەبردنی دوکان</h2>
+    <button class="xbtn" id="adClose" type="button" aria-label="داخستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="ad-tabs" id="adTabs">
+    <button class="chip" type="button" data-tab="items" aria-pressed="true">کاڵاکان</button>
+    <button class="chip" type="button" data-tab="settings" aria-pressed="false">ڕێکخستن</button>
+  </div>
+  <div class="ad-body" id="adBody"></div>
+  <div class="ad-foot">
+    <p class="ad-msg" id="adMsg" role="status"></p>
+    <button class="send" id="adSave" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg> پاشەکەوتکردن و بڵاوکردنەوە</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span></span></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CURRENCY = 'دینار';
+  var DATA_FILE = 'shop-data.json';
+  var FALLBACK = {"shop": {"name": "دوکانی پۆلیش و حەمام", "whatsapp": "9647503573575", "phone": "0750 357 3575", "hours": ""}, "products": [{"id": "p1", "cat": "polish", "icon": "tin", "name": "پۆلیشی سەیارە", "desc": "بریقەی قووڵ و پاراستنی ڕەنگ · ٥٠٠ مل", "price": 8000}, {"id": "p2", "cat": "polish", "icon": "spray", "name": "پۆلیشی کەلوپەلی دار", "desc": "بۆ مێز و دۆلاب و دەرگا · ٤٠٠ مل", "price": 6500}, {"id": "p3", "cat": "polish", "icon": "sparkle", "name": "پۆلیشی زێڕ و زیو", "desc": "ڕەشبوونەوە لادەبات · ١٥٠ مل", "price": 5000}, {"id": "p4", "cat": "polish", "icon": "spray", "name": "پۆلیشی مەرمەر و سیرامیک", "desc": "بریقەی زەوی و کاونتەر · ٧٥٠ مل", "price": 9000}, {"id": "p5", "cat": "polish", "icon": "sparkle", "name": "پۆلیشی کرۆم و ستانلێس", "desc": "بۆ سەرچاوە و دەستگیرە · ٣٠٠ مل", "price": 7000}, {"id": "p6", "cat": "polish", "icon": "tin", "name": "پۆلیشی پێڵاو", "desc": "ڕەش و قاوەیی · ٧٥ مل", "price": 3500}, {"id": "p7", "cat": "polish", "icon": "cloth", "name": "قوماشی میکرۆفایبەر", "desc": "سێ دانە، ئاسەواری نامێنێت", "price": 4000}, {"id": "b1", "cat": "bath", "icon": "faucet", "name": "سەرچاوەی ئاوی کرۆم", "desc": "بۆ دەستشۆر، ڕووکارێکی بریقەدار", "price": 35000}, {"id": "b2", "cat": "bath", "icon": "shower", "name": "ڕووی دووش لەگەڵ بۆری", "desc": "بۆری نەرم · ١٫٥ مەتر", "price": 28000}, {"id": "b3", "cat": "bath", "icon": "mirror", "name": "ئاوێنەی حەمام", "desc": "٦٠ × ٨٠ سم", "price": 45000}, {"id": "b4", "cat": "bath", "icon": "shelf", "name": "ڕەفی حەمام", "desc": "ستانلێس، ژەنگ ناگرێت", "price": 18000}, {"id": "b5", "cat": "bath", "icon": "curtain", "name": "پەردەی دووش", "desc": "ئاو ناپەڕێنێت، لەگەڵ ئەنگوستیلە", "price": 10000}, {"id": "b6", "cat": "bath", "icon": "brush", "name": "فرچەی تەوالێت", "desc": "لەگەڵ ستاند", "price": 5500}, {"id": "b7", "cat": "bath", "icon": "toilet", "name": "سەرپۆشی تەوالێت", "desc": "بە هێواشی دادەخرێت", "price": 22000}]};
+
+  var CATS = [
+    { id: 'polish', name: 'پۆلیش', blurb: 'بۆ بریقەی ماڵ و سەیارە و کەلوپەل' },
+    { id: 'bath', name: 'کەلوپەلی حەمام', blurb: 'سەرچاوە، دووش، ئاوێنە و زیاتر' }
+  ];
+  var ICONS = {
+    spray:   '<rect x="20" y="30" width="24" height="28" rx="6"/><path d="M26 30v-8h10v8"/><path d="M26 22h-6v-6h14l8 3v3H36"/><path d="M50 12l2 4M54 20l4 1M52 28l4 3"/><path d="M26 40h12M26 46h8"/>',
+    tin:     '<ellipse cx="32" cy="22" rx="17" ry="6"/><path d="M15 22v22c0 3.3 7.6 6 17 6s17-2.7 17-6V22"/><path d="M15 33c0 3.3 7.6 6 17 6s17-2.7 17-6"/><path d="M24 20c3-1.2 7-1.5 11-.8"/>',
+    cloth:   '<path d="M10 20c7-5 14 5 22 0s15 5 22 0v26c-7 5-14-5-22 0s-15-5-22 0z"/><path d="M18 30h18M18 37h12"/>',
+    sparkle: '<path d="M28 8l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/><path d="M50 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+    faucet:  '<path d="M22 10h18M31 10v8"/><path d="M14 26v-4a4 4 0 0 1 4-4h22a12 12 0 0 1 12 12v4"/><path d="M14 26h12v8H14z"/><path d="M52 42c-2 3-3 4.5-3 6.5a3 3 0 0 0 6 0c0-2-1-3.5-3-6.5z"/>',
+    shower:  '<path d="M12 30a20 14 0 0 1 40 0z"/><path d="M32 16v-6a4 4 0 0 1 4-4h14"/><path d="M18 38v5M26 38v9M34 38v5M42 38v9M22 50v5M38 50v5"/>',
+    mirror:  '<ellipse cx="32" cy="26" rx="14" ry="18"/><path d="M32 44v12M24 56h16"/><path d="M25 18c2-3 5-4 8-4"/>',
+    shelf:   '<path d="M8 36h48v5H8z"/><path d="M16 41v9M48 41v9"/><rect x="14" y="20" width="9" height="16" rx="2"/><rect x="27" y="24" width="10" height="12" rx="2"/><path d="M43 36V22h8v14"/><path d="M17 20v-4h3v4"/>',
+    curtain: '<path d="M8 10h48"/><path d="M12 10v44M20 10c-3 14-3 30 0 44M28 10c-3 14-3 30 0 44M36 10c-3 14-3 30 0 44M44 10c-3 14-3 30 0 44M52 10v44"/>',
+    brush:   '<path d="M32 6v30"/><path d="M26 36h12l2 6c0 7-4 14-8 14s-8-7-8-14z"/><path d="M27 45l-5-1M26 51l-5 2M37 45l5-1M38 51l5 2"/><path d="M18 60h28"/>',
+    toilet:  '<path d="M18 8h28v16H18z"/><path d="M12 28h40c0 12-8 20-20 20S12 40 12 28z"/><path d="M26 48l-2 10h16l-2-10"/>'
+  };
+  function icon(name) {
+    return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.sparkle) + '</svg>';
+  }
+
+  /* ===== helpers ===== */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toAr(s) { return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function toLat(s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }); }
+  function fmt(n) { return toAr(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬')); }
+  function money(n) { return fmt(n) + ' ' + CURRENCY; }
+  function waNum(s) {
+    var d = toLat(s).replace(/\D/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    else if (d.charAt(0) === '0') d = '964' + d.slice(1);
+    return d;
+  }
+  function safeUrl(u) { return typeof u === 'string' && (u.indexOf('/_blob/') === 0 || u.indexOf('https://') === 0) ? u : ''; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.documentElement.lang = 'ckb';
+  document.documentElement.dir = 'rtl';
+
+  /* ===== data ===== */
+  var data = null, byId = {}, cart = {}, dirty = false;
+  var state = { cat: 'all', q: '' };
+
+  function clean(d) {
+    var out = { shop: { name: '', whatsapp: '', phone: '', hours: '' }, products: [] };
+    if (d && d.shop) ['name', 'whatsapp', 'phone', 'hours'].forEach(function (k) { out.shop[k] = String(d.shop[k] || ''); });
+    var seen = {};
+    ((d && d.products) || []).forEach(function (p) {
+      if (!p || !p.id || seen[p.id]) return;
+      seen[p.id] = 1;
+      out.products.push({
+        id: String(p.id), cat: p.cat === 'bath' ? 'bath' : 'polish', icon: ICONS[p.icon] ? p.icon : 'sparkle',
+        name: String(p.name || ''), desc: String(p.desc || ''), price: Math.max(0, parseInt(p.price, 10) || 0),
+        photo: safeUrl(p.photo), sold: !!p.sold
+      });
+    });
+    return out;
+  }
+  function reindex() {
+    byId = {};
+    data.products.forEach(function (p) { byId[p.id] = p; });
+    var changed = false;
+    Object.keys(cart).forEach(function (id) { if (!byId[id] || byId[id].sold) { delete cart[id]; changed = true; } });
+    if (changed) saveCart();
+  }
+  function loadCart() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('cart-v1') || '{}') || {};
+      Object.keys(saved).forEach(function (id) {
+        var q = parseInt(saved[id], 10);
+        if (q > 0) cart[id] = Math.min(q, 99);
+      });
+    } catch (e) { cart = {}; }
+  }
+  function saveCart() { try { localStorage.setItem('cart-v1', JSON.stringify(cart)); } catch (e) {} }
+  function count() { return Object.keys(cart).reduce(function (a, id) { return a + cart[id]; }, 0); }
+  function total() { return Object.keys(cart).reduce(function (a, id) { return a + cart[id] * byId[id].price; }, 0); }
+
+  /* ===== shop info ===== */
+  function applyShop() {
+    var s = data.shop, name = s.name || 'دوکان';
+    $('#shopName').textContent = name;
+    $('#footName').textContent = name;
+    document.title = name;
+    var h = $('#hoursLine'); h.hidden = !s.hours; h.textContent = s.hours ? 'کاتی کارکردن: ' + s.hours : '';
+    $('#phoneLine').hidden = !s.phone; $('#phoneNum').textContent = s.phone;
+    updateSendHref();
+  }
+
+  /* ===== catalog ===== */
+  function chipsHTML() {
+    return [{ id: 'all', name: 'هەموو' }].concat(CATS).map(function (c) {
+      return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' + c.name + '</button>';
+    }).join('');
+  }
+  function ctlHTML(p) {
+    var q = cart[p.id] || 0;
+    if (p.sold) return '<button class="add" type="button" disabled>تەواو بووە</button>';
+    if (!q) return '<button class="add" type="button" data-act="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>زیادکردن</button>';
+    return '<div class="step"><button type="button" data-act="inc" aria-label="زیادکردنی بڕ">+</button><output aria-live="polite">' + toAr(q) + '</output><button type="button" data-act="dec" aria-label="کەمکردنی بڕ">−</button></div>';
+  }
+  function picHTML(p) {
+    return p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : icon(p.icon);
+  }
+  function cardHTML(p) {
+    return '<article class="card' + (p.sold ? ' sold' : '') + '"><div class="pic ' + p.cat + '">' + picHTML(p) + (p.sold ? '<span class="tag">تەواو بووە</span>' : '') + '</div>' +
+      '<div class="info"><h3>' + esc(p.name) + '</h3><p class="desc">' + esc(p.desc) + '</p>' +
+      '<div class="price">' + fmt(p.price) + '<small>' + CURRENCY + '</small></div>' +
+      '<div class="ctl" data-id="' + esc(p.id) + '">' + ctlHTML(p) + '</div></div></article>';
+  }
+  function renderCatalog() {
+    var q = state.q.trim(), html = '', shown = 0;
+    CATS.forEach(function (c) {
+      if (state.cat !== 'all' && state.cat !== c.id) return;
+      var items = data.products.filter(function (p) {
+        return p.cat === c.id && (!q || (p.name + ' ' + p.desc).indexOf(q) !== -1);
+      });
+      if (!items.length) return;
+      shown += items.length;
+      html += '<section class="group" aria-labelledby="h-' + c.id + '"><div class="ghead"><h2 id="h-' + c.id + '">' + c.name + '</h2><p>' + c.blurb + '</p></div><div class="grid">' + items.map(cardHTML).join('') + '</div></section>';
+    });
+    $('#catalog').innerHTML = html;
+    $('#empty').hidden = shown > 0;
+  }
+
+  /* ===== cart ===== */
+  function setQty(id, q) {
+    q = Math.max(0, Math.min(99, q));
+    if (q === 0) delete cart[id]; else cart[id] = q;
+    saveCart();
+    var ctl = document.querySelector('.ctl[data-id="' + id + '"]');
+    if (ctl) ctl.innerHTML = ctlHTML(byId[id]);
+    updateBar();
+    if (!$('#sheet').hidden) renderSheet();
+  }
+  function updateBar() {
+    var n = count();
+    $('#bar').hidden = n === 0;
+    $('#badge').hidden = n === 0;
+    $('#badge').textContent = toAr(n);
+    $('#barLabel').textContent = 'بینینی سەبەتە · ' + toAr(n) + ' کاڵا';
+    $('#barTotal').textContent = money(total());
+  }
+  var items = $('#items');
+  function renderSheet() {
+    var ids = Object.keys(cart), has = ids.length > 0;
+    $('#emptyCart').hidden = has;
+    $('#filled').hidden = !has;
+    $('#shFoot').hidden = !has;
+    items.innerHTML = ids.map(function (id) {
+      var p = byId[id], q = cart[id];
+      return '<li class="item" data-id="' + esc(id) + '"><div class="thumb ' + p.cat + '">' + picHTML(p) + '</div>' +
+        '<div class="imeta"><b>' + esc(p.name) + '</b><span>' + money(p.price) + '</span></div>' +
+        '<div class="ictl"><div class="step"><button type="button" data-act="inc" aria-label="زیادکردنی بڕ">+</button><output>' + toAr(q) + '</output><button type="button" data-act="dec" aria-label="کەمکردنی بڕ">−</button></div>' +
+        '<strong>' + money(p.price * q) + '</strong></div></li>';
+    }).join('');
+    $('#sumTotal').textContent = money(total());
+    updateSendHref();
+  }
+
+  /* ===== order form ===== */
+  var fields = { name: $('#f-name'), phone: $('#f-phone'), addr: $('#f-addr'), note: $('#f-note') };
+  try {
+    var cu = JSON.parse(localStorage.getItem('cust-v1') || '{}') || {};
+    Object.keys(fields).forEach(function (k) { if (cu[k]) fields[k].value = cu[k]; });
+  } catch (e) {}
+  function vals() { return { name: fields.name.value.trim(), phone: fields.phone.value.trim(), addr: fields.addr.value.trim(), note: fields.note.value.trim() }; }
+  function saveCust() { try { localStorage.setItem('cust-v1', JSON.stringify(vals())); } catch (e) {} }
+  function buildMessage() {
+    var v = vals();
+    var lines = Object.keys(cart).map(function (id) {
+      var p = byId[id];
+      return '• ' + p.name + ' × ' + toAr(cart[id]) + ' = ' + money(p.price * cart[id]);
+    });
+    var out = ['سڵاو، دەمەوێت ئەم کاڵایانە داوا بکەم:', ''].concat(lines, ['', 'کۆی گشتی: ' + money(total()), '', 'ناو: ' + v.name, 'مۆبایل: ' + v.phone, 'ناونیشان: ' + v.addr]);
+    if (v.note) out.push('تێبینی: ' + v.note);
+    return out.join('\n');
+  }
+  function updateSendHref() {
+    if (!data) return;
+    var n = waNum(data.shop.whatsapp);
+    $('#send').href = (n ? 'https://wa.me/' + n : 'https://wa.me/') + '?text=' + encodeURIComponent(buildMessage());
+  }
+  Object.keys(fields).forEach(function (k) {
+    fields[k].addEventListener('input', function () {
+      fields[k].removeAttribute('aria-invalid'); $('#err').hidden = true; saveCust(); updateSendHref();
+    });
+  });
+  $('#form').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('#send').addEventListener('click', function (e) {
+    var v = vals(), missing = [], first = null;
+    [['name', 'ناو'], ['phone', 'مۆبایل'], ['addr', 'ناونیشان']].forEach(function (f) {
+      if (!v[f[0]]) { missing.push(f[1]); fields[f[0]].setAttribute('aria-invalid', 'true'); if (!first) first = fields[f[0]]; }
+    });
+    if (missing.length) {
+      e.preventDefault();
+      var err = $('#err');
+      err.textContent = 'تکایە ئەم خانانە پڕبکەرەوە: ' + missing.join('، ');
+      err.hidden = false; first.focus(); return;
+    }
+    $('#err').hidden = true;
+    updateSendHref();
+    var after = $('#after');
+    after.textContent = 'واتسئاپ کرایەوە. پەیامەکە لەوێ بنێرە بۆ تەواوکردنی داواکاری.';
+    after.hidden = false;
+  });
+  $('#clearBtn').addEventListener('click', function () {
+    cart = {}; saveCart(); $('#after').hidden = true;
+    renderCatalog(); updateBar(); renderSheet();
+  });
+
+  /* ===== cart sheet ===== */
+  var sheet = $('#sheet'), scrim = $('#scrim'), opener = null;
+  function openSheet(from) {
+    opener = from || null;
+    $('#after').hidden = true; $('#err').hidden = true;
+    renderSheet();
+    scrim.hidden = false; sheet.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    $('#closeBtn').focus();
+  }
+  function closeSheet() {
+    sheet.hidden = true; scrim.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (opener && opener.focus) opener.focus();
+  }
+  $('#cartBtn').addEventListener('click', function () { openSheet(this); });
+  $('#barBtn').addEventListener('click', function () { openSheet(this); });
+  $('#closeBtn').addEventListener('click', closeSheet);
+  $('#backBtn').addEventListener('click', function () { closeSheet(); $('#tools').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  scrim.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    var open = !sheet.hidden ? sheet : (!$('#admin').hidden ? $('#admin') : null);
+    if (!open) return;
+    if (e.key === 'Escape') { if (open === sheet) closeSheet(); else closeAdmin(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(open.querySelectorAll('button,input,textarea,select,a[href]'), function (x) { return !x.disabled && x.getClientRects().length; });
+    if (!f.length) return;
+    var a = f[0], b = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+    else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+  });
+
+  /* ===== events ===== */
+  $('#catalog').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var ctl = btn.closest('.ctl'), id = ctl.dataset.id, act = btn.dataset.act, q = cart[id] || 0;
+    setQty(id, act === 'dec' ? q - 1 : q + 1);
+    var next = ctl.querySelector(act === 'dec' && !cart[id] ? '[data-act="add"]' : (act === 'dec' ? '[data-act="dec"]' : '[data-act="inc"]'));
+    if (next) next.focus();
+  });
+  items.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var li = btn.closest('.item'), id = li.dataset.id, act = btn.dataset.act, q = cart[id] || 0;
+    setQty(id, act === 'dec' ? q - 1 : q + 1);
+    var again = items.querySelector('.item[data-id="' + id + '"] [data-act="' + act + '"]');
+    if (again) again.focus(); else if (!Object.keys(cart).length) $('#backBtn').focus();
+  });
+  $('#chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    $('#chips').innerHTML = chipsHTML();
+    renderCatalog();
+    var again = $('#chips [data-cat="' + state.cat + '"]');
+    if (again) again.focus();
+  });
+  $('#q').addEventListener('input', function (e) { state.q = e.target.value; renderCatalog(); });
+  $('#ctaBtn').addEventListener('click', function () { $('#tools').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  $('#copyPhone').addEventListener('click', function () {
+    var btn = this, txt = data.shop.phone;
+    function sel() { var r = document.createRange(); r.selectNodeContents($('#phoneNum')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try {
+      navigator.clipboard.writeText(txt).then(function () {
+        btn.textContent = 'لەبەرگیرایەوە'; setTimeout(function () { btn.textContent = 'لەبەرگرتنەوە'; }, 1800);
+      }, sel);
+    } catch (err) { sel(); }
+  });
+
+  /* ===== toast ===== */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.firstElementChild.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  /* ================= ADMIN ================= */
+  var adminOK = false, artifactCap = null, assetsCap = null;
+  var ad = { tab: 'items', edit: null, isNew: false, confirmDel: null, busy: false };
+  var adminOpener = null;
+
+  function setMsg(text, kind) {
+    var m = $('#adMsg'); m.textContent = text || ''; m.className = 'ad-msg' + (kind ? ' ' + kind : '');
+  }
+  function markDirty() {
+    dirty = true;
+    $('#adSave').disabled = false;
+    setMsg('گۆڕانکاریەکان هێشتا بڵاو نەکراونەتەوە. دوگمەی خوارەوە دابگرە.', 'warn');
+    renderCatalog(); updateBar(); updateSendHref();
+  }
+  function openAdmin(from) {
+    adminOpener = from || null;
+    ad.tab = 'items'; ad.edit = null; ad.confirmDel = null;
+    $('#admin').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    renderAdmin();
+    $('#adClose').focus();
+  }
+  function closeAdmin() {
+    $('#admin').hidden = true;
+    document.documentElement.style.overflow = '';
+    if (adminOpener && adminOpener.focus) adminOpener.focus();
+  }
+  function renderAdmin() {
+    var tabs = document.querySelectorAll('.ad-tabs [data-tab]');
+    Array.prototype.forEach.call(tabs, function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === ad.tab)); });
+    $('#adTabs').hidden = !!ad.edit;
+    if (ad.edit) renderEditForm(); else if (ad.tab === 'settings') renderSettings(); else renderList();
+    $('#adSave').disabled = !dirty || ad.busy;
+    $('#adSave').lastChild.textContent = ad.busy ? ' چاوەڕێبە…' : ' پاشەکەوتکردن و بڵاوکردنەوە';
+  }
+  function thumbHTML(p) { return '<div class="thumb ' + p.cat + '">' + picHTML(p) + '</div>'; }
+  function renderList() {
+    var html = '<button class="ad-add" type="button" data-ad="new">+ کاڵای نوێ زیاد بکە</button><div class="ad-list">';
+    if (!data.products.length) html += '<p class="note">هیچ کاڵایەک نییە. یەکەم کاڵا زیاد بکە.</p>';
+    data.products.forEach(function (p) {
+      var conf = ad.confirmDel === p.id;
+      html += '<div class="ad-row" data-id="' + esc(p.id) + '">' + thumbHTML(p) +
+        '<div class="meta"><b>' + esc(p.name || 'بێ ناو') + '</b><span>' + money(p.price) + ' · ' + (p.cat === 'bath' ? 'حەمام' : 'پۆلیش') + (p.sold ? ' · تەواو بووە' : '') + '</span></div>' +
+        '<div class="btns">' + (conf
+          ? '<span style="align-self:center;font-size:13.5px">دڵنیایت لە سڕینەوە؟</span><button class="sbtn dng" type="button" data-ad="del-yes">بەڵێ، بیسڕەوە</button><button class="sbtn" type="button" data-ad="del-no">نەخێر</button>'
+          : '<button class="sbtn pri" type="button" data-ad="edit">دەستکاری</button><button class="sbtn" type="button" data-ad="sold">' + (p.sold ? 'بیکە بە بەردەست' : 'بیکە بە تەواوبوو') + '</button><button class="sbtn dng" type="button" data-ad="del">سڕینەوە</button>') +
+        '</div></div>';
+    });
+    $('#adBody').innerHTML = html + '</div>';
+  }
+  function renderSettings() {
+    var s = data.shop;
+    $('#adBody').innerHTML = '<div class="ad-form"><h3>زانیاری دوکان</h3>' +
+      '<div class="field"><label for="s-name">ناوی دوکان</label><input id="s-name" type="text" value="' + esc(s.name) + '"></div>' +
+      '<div class="field"><label for="s-wa">ژمارەی واتسئاپ</label><input id="s-wa" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="' + esc(s.whatsapp) + '"></div>' +
+      '<p class="note" id="s-wa-note"></p>' +
+      '<div class="field"><label for="s-phone">ژمارەی مۆبایل بۆ پیشاندان</label><input id="s-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" value="' + esc(s.phone) + '"></div>' +
+      '<div class="field"><label for="s-hours">کاتی کارکردن (دڵخوازە)</label><input id="s-hours" type="text" value="' + esc(s.hours) + '"></div></div>';
+    waNote();
+  }
+  function waNote() {
+    var n = waNum(data.shop.whatsapp), el = $('#s-wa-note');
+    if (el) el.textContent = n ? 'داواکاری دەنێردرێت بۆ: +' + n : 'ژمارەی واتسئاپ دابنێ، بۆ نموونە 0750 123 4567';
+  }
+  function renderEditForm() {
+    var p = ad.edit;
+    var iconBtns = Object.keys(ICONS).map(function (k) {
+      return '<button type="button" data-icon="' + k + '" aria-pressed="' + (p.icon === k) + '" aria-label="ئایکۆن">' + icon(k) + '</button>';
+    }).join('');
+    var photo = assetsCap
+      ? '<div class="field"><label>وێنەی کاڵا (دڵخوازە)</label><div class="photo"><div class="pv" id="pv">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : 'بێ وێنە') + '</div>' +
+        '<button class="sbtn" type="button" data-ad="pick">هەڵبژاردنی وێنە</button>' + (p.photo ? '<button class="sbtn dng" type="button" data-ad="unphoto">لابردنی وێنە</button>' : '') +
+        '<input id="e-file" type="file" accept="image/*" hidden></div></div>'
+      : '<p class="note">وێنە زیادکردن لێرە بەردەست نییە. ئایکۆنێک هەڵبژێرە.</p>';
+    $('#adBody').innerHTML = '<div class="ad-form"><h3>' + (ad.isNew ? 'کاڵای نوێ' : 'دەستکاری کاڵا') + '</h3>' +
+      '<div class="field"><label for="e-name">ناوی کاڵا</label><input id="e-name" type="text" value="' + esc(p.name) + '"></div>' +
+      '<div class="field"><label for="e-desc">وەسف (دڵخوازە)</label><input id="e-desc" type="text" placeholder="بۆ نموونە ٥٠٠ مل، بۆ سەیارە" value="' + esc(p.desc) + '"></div>' +
+      '<div class="two"><div class="field"><label for="e-price">نرخ (دینار)</label><input id="e-price" type="text" inputmode="numeric" dir="ltr" style="text-align:right" value="' + (p.price || '') + '"></div>' +
+      '<div class="field"><label for="e-cat">بەش</label><select id="e-cat"><option value="polish"' + (p.cat === 'polish' ? ' selected' : '') + '>پۆلیش</option><option value="bath"' + (p.cat === 'bath' ? ' selected' : '') + '>کەلوپەلی حەمام</option></select></div></div>' +
+      photo +
+      '<div class="field"><label>ئایکۆن ' + (assetsCap ? '(کاتێک وێنە نییە)' : '') + '</label><div class="icons" id="icons">' + iconBtns + '</div></div>' +
+      '<label class="check"><input id="e-sold" type="checkbox"' + (p.sold ? ' checked' : '') + '>ئەم کاڵایە تەواو بووە</label>' +
+      '<p class="err" id="e-err" role="alert" hidden></p>' +
+      '<div class="btns" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn pri" type="button" data-ad="apply" style="height:46px;flex:1">پاشەکەوتکردنی کاڵا</button><button class="sbtn" type="button" data-ad="cancel" style="height:46px">پاشگەزبوونەوە</button></div></div>';
+  }
+  function readEdit() {
+    var p = ad.edit;
+    p.name = $('#e-name').value.trim(); p.desc = $('#e-desc').value.trim();
+    p.price = parseInt(toLat($('#e-price').value).replace(/[^\d]/g, ''), 10) || 0;
+    p.cat = $('#e-cat').value; p.sold = $('#e-sold').checked;
+  }
+  function resizeImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var max = 900, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('blob')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('img')); };
+      img.src = url;
+    });
+  }
+
+  $('#adBody').addEventListener('click', function (e) {
+    var ic = e.target.closest('[data-icon]');
+    if (ic && ad.edit) {
+      ad.edit.icon = ic.dataset.icon;
+      Array.prototype.forEach.call($('#icons').children, function (b) { b.setAttribute('aria-pressed', String(b === ic)); });
+      return;
+    }
+    var b = e.target.closest('[data-ad]');
+    if (!b) return;
+    var act = b.dataset.ad, row = b.closest('.ad-row'), id = row ? row.dataset.id : null;
+    if (act === 'new') {
+      ad.edit = { id: 'n' + Date.now().toString(36), cat: 'polish', icon: 'sparkle', name: '', desc: '', price: 0, photo: '', sold: false };
+      ad.isNew = true; renderAdmin(); $('#e-name').focus();
+    } else if (act === 'edit') {
+      ad.edit = JSON.parse(JSON.stringify(byId[id])); ad.isNew = false; renderAdmin(); $('#e-name').focus();
+    } else if (act === 'sold') {
+      byId[id].sold = !byId[id].sold; reindex(); markDirty(); renderAdmin();
+    } else if (act === 'del') {
+      ad.confirmDel = id; renderAdmin();
+    } else if (act === 'del-no') {
+      ad.confirmDel = null; renderAdmin();
+    } else if (act === 'del-yes') {
+      data.products = data.products.filter(function (p) { return p.id !== id; });
+      ad.confirmDel = null; reindex(); markDirty(); renderAdmin();
+    } else if (act === 'cancel') {
+      ad.edit = null; renderAdmin();
+    } else if (act === 'pick') {
+      readEdit(); $('#e-file').click();
+    } else if (act === 'unphoto') {
+      readEdit(); ad.edit.photo = ''; renderAdmin();
+    } else if (act === 'apply') {
+      readEdit();
+      var err = $('#e-err');
+      if (!ad.edit.name) { err.textContent = 'ناوی کاڵا بنووسە.'; err.hidden = false; $('#e-name').setAttribute('aria-invalid', 'true'); $('#e-name').focus(); return; }
+      if (!ad.edit.price) { err.textContent = 'نرخی کاڵا بنووسە.'; err.hidden = false; $('#e-price').setAttribute('aria-invalid', 'true'); $('#e-price').focus(); return; }
+      var done = false;
+      data.products = data.products.map(function (p) { if (p.id === ad.edit.id) { done = true; return ad.edit; } return p; });
+      if (!done) data.products.push(ad.edit);
+      ad.edit = null; reindex(); markDirty(); renderAdmin();
+      toast('کاڵا زیادکرا. بیبڵاوکەرەوە بۆ ئەوەی کڕیار ببینێت');
+    }
+  });
+  $('#adBody').addEventListener('change', function (e) {
+    if (e.target.id !== 'e-file' || !e.target.files[0] || !assetsCap) return;
+    var file = e.target.files[0], pv = $('#pv');
+    pv.textContent = 'چاوەڕێبە…';
+    resizeImage(file).then(function (blob) { return assetsCap.upload(blob); }).then(function (res) {
+      var u = safeUrl(res && res.url);
+      if (!u) throw new Error('url');
+      ad.edit.photo = u; readEdit(); renderAdmin();
+    }).catch(function () {
+      pv.textContent = 'نەچوو';
+      var err = $('#e-err'); err.textContent = 'وێنەکە بارنەکرا. وێنەیەکی تر تاقی بکەرەوە.'; err.hidden = false;
+    });
+  });
+  $('#adBody').addEventListener('input', function (e) {
+    var id = e.target.id, s = data.shop;
+    if (id === 's-name') s.name = e.target.value;
+    else if (id === 's-wa') s.whatsapp = e.target.value;
+    else if (id === 's-phone') s.phone = e.target.value;
+    else if (id === 's-hours') s.hours = e.target.value;
+    else { e.target.removeAttribute('aria-invalid'); var er = $('#e-err'); if (er) er.hidden = true; return; }
+    applyShop(); waNote(); markDirty();
+  });
+  $('.ad-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    ad.tab = b.dataset.tab; ad.confirmDel = null; renderAdmin();
+  });
+  $('#adClose').addEventListener('click', closeAdmin);
+  $('#adminBtn').addEventListener('click', function () { openAdmin(this); });
+
+  $('#adSave').addEventListener('click', function () {
+    if (!dirty || ad.busy) return;
+    if (ad.edit) { setMsg('یەکەم کاڵا پاشەکەوت بکە یان پاشگەزببەوە.', 'bad'); return; }
+    if (!artifactCap) { setMsg('بڵاوکردنەوە لێرە بەردەست نییە.', 'bad'); return; }
+    ad.busy = true; setMsg('خەریکی بڵاوکردنەوەم…'); renderAdmin();
+    var payload = JSON.stringify(clean(data));
+    var files = {}; files[DATA_FILE] = { content: payload, contentType: 'application/json' };
+    artifactCap.publish(files).then(function () {
+      ad.busy = false; dirty = false;
+      setMsg('بڵاوکرایەوە. کڕیارەکان ئێستا نوێترین کاڵاکان دەبینن.', 'ok');
+      toast('بڵاوکرایەوە'); renderAdmin();
+    }, function (err) {
+      ad.busy = false;
+      var c = err && err.code;
+      if (c === 'conflict') setMsg('کەسێکی تر هەمان کاتدا گۆڕانکاری کرد. لاپەڕەکە نوێ دەبێتەوە، دووبارە هەوڵبدەرەوە.', 'bad');
+      else if (c === 'not_writer' || c === 'not_granted' || c === 'consent_required') setMsg('ئەم ئەکاونتە ڕێگەی دەستکاری نییە.', 'bad');
+      else if (c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') setMsg('پاشەکەوتکردن لەم شێوەی بینینەدا بەردەست نییە. لینکی تایبەتی خۆت بکەرەوە.', 'bad');
+      else if (c === 'rate_limited') setMsg('زۆر خێرا بوو. کەمێک چاوەڕێ بکە و دووبارە هەوڵبدە.', 'bad');
+      else setMsg('بڵاونەکرایەوە. دووبارە هەوڵبدەرەوە.', 'bad');
+      renderAdmin();
+    });
+  });
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ===== boot ===== */
+  function start(d) {
+    data = clean(d || FALLBACK);
+    if (!data.products.length && !d) data = clean(FALLBACK);
+    loadCart();
+    reindex();
+    $('#loading').hidden = true;
+    $('#chips').innerHTML = chipsHTML();
+    applyShop();
+    renderCatalog();
+    updateBar();
+    initCaps();
+  }
+  function initCaps() {
+    if (!window.claude || !window.claude.use) return;
+    window.claude.use('user').then(function (u) { return u ? u.canEdit() : false; }).then(function (ok) {
+      adminOK = !!ok;
+      $('#adminBtn').hidden = !adminOK;
+    }).catch(function () {});
+    window.claude.use('artifact').then(function (a) { artifactCap = a; }).catch(function () {});
+    window.claude.use('assets').then(function (a) { assetsCap = a; }).catch(function () {});
+  }
+
+  var started = false;
+  function go(d) { if (started) return; started = true; start(d); }
+  var timer = setTimeout(function () { go(null); }, 4000);
+  fetch(DATA_FILE, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+    .then(function (d) { clearTimeout(timer); go(d); })
+    .catch(function () { clearTimeout(timer); go(null); });
+})();
+
+</script>
+
+</body></html>
